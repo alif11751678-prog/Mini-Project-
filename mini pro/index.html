@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix&Fone — Minimalist Phone Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* ================= Theme Variables (CSS Variables) ================= */
+        :root[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-main: #121212;
+            --text-muted: #6c757d;
+            --accent-color: #000000;
+            --accent-hover: #333333;
+            --border-color: #e5e5e5;
+            --card-bg: #ffffff;
+            --logo-filter: none; /* คืนค่าสีโลโก้ปกติ */
+        }
+        :root[data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --text-main: #f8f9fa;
+            --text-muted: #a0a0a0;
+            --accent-color: #ffffff;
+            --accent-hover: #e0e0e0;
+            --border-color: #262626;
+            --card-bg: #161616;
+            --logo-filter: invert(1) brightness(2); /* เปลี่ยนโลโก้ดำเป็นขาวในโหมดมืด */
+        }
+        /* ธีมสีเบจครีม */
+        :root[data-theme="beige"] {
+            --bg-primary: #f9f6f0;
+            --bg-secondary: #f0eae1;
+            --text-main: #2b261f;
+            --text-muted: #706553;
+            --accent-color: #c89d55;
+            --accent-hover: #a98039;
+            --border-color: #e3dac9;
+            --card-bg: #ffffff;
+            --logo-filter: none;
+        }
+        /* ธีมน้ำเงินเข้มเด่นชัด */
+        :root[data-theme="deepblue"] {
+            --bg-primary: #f4f7fa;
+            --bg-secondary: #e2eaf4;
+            --text-main: #0a1931;
+            --text-muted: #4f6d7a;
+            --accent-color: #0052cc;
+            --accent-hover: #003d99;
+            --border-color: #cbdbee;
+            --card-bg: #ffffff;
+            --logo-filter: none;
+        }
+
+        /* ================= Global Styles ================= */
+        body {
+            font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .text-muted-custom { color: var(--text-muted); }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(var(--bg-primary), 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-link {
+            color: var(--text-main) !important;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+        .nav-link:hover, .nav-link.active {
+            opacity: 1;
+        }
+
+        /* Brand Logo Style */
+        .brand-logo {
+            height: 32px; /* ปรับขนาดความสูงของโลโก้ตามต้องการ */
+            width: auto;
+            object-fit: contain;
+            filter: var(--logo-filter); /* ใช้ปรับสีโลโก้เวลาเปลี่ยนธีมมืด */
+            transition: filter 0.3s ease;
+        }
+
+        /* Theme Selector Buttons */
+        .theme-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+        .theme-dot:hover { transform: scale(1.2); }
+        .theme-dot.active { border-color: var(--text-main); }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 160px 0 100px 0;
+            background-color: var(--bg-primary);
+        }
+        .btn-custom {
+            background-color: var(--accent-color);
+            color: var(--bg-primary) !important;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-custom:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Cards (Minimalist) */
+        .card-minimal {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .card-minimal:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+        .card-minimal img {
+            filter: grayscale(20%);
+            transition: filter 0.3s;
+        }
+        .card-minimal:hover img {
+            filter: grayscale(0%);
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: var(--bg-secondary);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-secondary);
+            border-color: var(--accent-color);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center tracking-tight" href="#" style="color: var(--text-main); font-size: 1.25rem; letter-spacing: -0.5px;">
+                ALIF MOBILEPHONE
+            </a>
+            
+            <div class="d-flex align-items-center order-lg-3 ms-3 gap-2">
+                <div class="theme-dot active" style="background-color: #ffffff; border: 1px solid #ccc;" onclick="setTheme('light')" title="ธีมขาว"></div>
+                <div class="theme-dot" style="background-color: #121212;" onclick="setTheme('dark')" title="ธีมดำ"></div>
+                <div class="theme-dot" style="background-color: #e5d3b3; border: 1px solid #c89d55;" onclick="setTheme('beige')" title="ธีมเบจครีม"></div>
+                <div class="theme-dot" style="background-color: #0052cc;" onclick="setTheme('deepblue')" title="ธีมน้ำเงินเข้ม"></div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border: none;">
+                <span class="navbar-toggler-icon" style="filter: invert(var(--text-main) === '#ffffff' ? 1 : 0);"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">บริการ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge mb-3 px-3 py-2 fw-normal" style="background-color: var(--bg-secondary); color: var(--accent-color); border: 1px solid var(--border-color);">Smart & Reliable</span>
+                    <h1 class="display-4 fw-bold mb-3" style="letter-spacing: -1px;">ซ่อมแซมให้กลับมาใหม่<br>ในราคาที่โปร่งใส</h1>
+                    <p class="lead text-muted-custom mb-4 fs-5">เราดูแลสมาร์ทโฟนและจำหน่ายเครื่องแท้ด้วยความประณีต รวดเร็ว ตรวจสอบได้ทุกขั้นตอน คืนชีวิตให้มือถือของคุณวันนี้</p>
+                    <a href="#contact" class="btn btn-custom shadow-sm">นัดหมายบริการคิวซ่อม</a>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                         <a href="#contact" style="transition: opacity 0.3s ease; d-block;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                             <img src="Logo-removebg-preview.png" alt="ALIF MOBILEPHONE Banner" class="img-fluid rounded-4 shadow-sm" style="border: 1px solid var(--border-color); width: 100%; height: auto; object-fit: cover;">
+                         </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= ส่วน: แถบจุดเด่นของร้าน (Value Proposition) ================= -->
+    <section class="py-4 border-bottom border-top" style="background-color: var(--bg-primary);">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-2">
+                        <h6 class="fw-bold mb-1" style="font-size: 0.95rem;"><i class="fa-solid fa-bolt me-2 text-muted-custom"></i>ซ่อมด่วนรวดเร็ว</h6>
+                        <p class="small text-muted-custom mb-0">รอรับเครื่องกลับได้ใน 30-45 นาที</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2">
+                        <h6 class="fw-bold mb-1" style="font-size: 0.95rem;"><i class="fa-solid fa-magnifying-glass me-2 text-muted-custom"></i>ตรวจเช็กฟรี</h6>
+                        <p class="small text-muted-custom mb-0">เช็กอาการละเอียด ไม่มีค่าเปิดเครื่อง</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2">
+                        <h6 class="fw-bold mb-1" style="font-size: 0.95rem;"><i class="fa-solid fa-shield-halved me-2 text-muted-custom"></i>ประกันงานซ่อม</h6>
+                        <p class="small text-muted-custom mb-0">อุ่นใจด้วยการรับประกันนาน 90 วัน</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2">
+                        <h6 class="fw-bold mb-1" style="font-size: 0.95rem;"><i class="fa-solid fa-hand-holding-dollar me-2 text-muted-custom"></i>ราคาโปร่งใส</h6>
+                        <p class="small text-muted-custom mb-0">แจ้งราคาประเมินก่อนลงมือซ่อมจริง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ส่วน: ตารางราคากลางงานซ่อม (Price List) ================= -->
+    <section class="py-5" style="background-color: var(--bg-primary);">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="badge mb-2 px-3 py-2 fw-normal" style="background-color: var(--bg-secondary); color: var(--accent-color);">Transparency</span>
+                <h2 class="fw-bold tracking-tight">ประมาณการค่าบริการ</h2>
+                <p class="text-muted-custom small">ราคากลางสำหรับงานซ่อมยอดนิยม (ราคาอาจเปลี่ยนแปลงตามรุ่นและเกรดอะไหล่)</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="table-responsive rounded-3 border" style="border-color: var(--border-color);">
+                        <table class="table table-hover align-middle mb-0" style="color: var(--text-main); background-color: var(--card-bg);">
+                            <thead style="background-color: var(--bg-secondary);">
+                                <tr>
+                                    <th class="p-3 border-0 small fw-bold">ประเภทงานซ่อม</th>
+                                    <th class="p-3 border-0 small fw-bold">iPhone / iPad</th>
+                                    <th class="p-3 border-0 small fw-bold">Android (Samsung/Oppo/Vivo)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-3 small fw-medium">เปลี่ยนแบตเตอรี่ (เกรดแท้/มอก.)</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 800.-</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 600.-</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 small fw-medium">เปลี่ยนยกชุดหน้าจอ (งานศูนย์/งานเกรด A)</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 1,500.-</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 1,200.-</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 small fw-medium">เปลี่ยนกระจกฝาหลัง / กระจกเลนส์กล้อง</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 900.-</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 500.-</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 small fw-medium">ซ่อมบอร์ดหลัก (เปิดไม่ติด/ชาร์จไม่เข้า/ไอซีชำรุด)</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 1,800.-</td>
+                                    <td class="p-3 small text-muted-custom">เริ่มต้น 1,200.-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted-custom">*กรุณาติดต่อหน้าร้านเพื่อเช็กราคาที่แน่นอนของสมาร์ทโฟนรุ่นที่คุณใช้งาน</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="py-5" style="background-color: var(--bg-secondary);">
+        <div class="container py-4">
+            <div class="mb-5">
+                <h2 class="fw-bold tracking-tight">สิ่งที่เราเชี่ยวชาญ</h2>
+                <p class="text-muted-custom">คัดสรรบริการและสินค้าไอทีคุณภาพเพื่อคุณ</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card-minimal h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-box mb-4"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <h4 class="fw-bold mb-2 fs-5">งานซ่อมมาตรฐานสูง</h4>
+                            <p class="text-muted-custom small mb-4">เปลี่ยนจอ แบตเตอรี่ ไอซีบอร์ด ด้วยอะไหล่เกรดพรีเมียม รับประกันหลังงานซ่อมสบายใจ</p>
+                        </div>
+                        <img src="Repaey.jpg" class="img-fluid rounded-3 mt-2" alt="Accessories">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card-minimal h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                           <div class="icon-box mb-4"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <h4 class="fw-bold mb-2 fs-5">จัดจำหน่ายเครื่องแท้</h4>
+                            <p class="text-muted-custom small mb-4">สมาร์ทโฟนรุ่นล่าสุดทั้งมือหนึ่งประกันศูนย์ และเครื่องมือสองคัดสภาพเกรด A ไร้รอยตำหนิ</p>
+                        </div>
+                        <img src="Phone.png" class="img-fluid rounded-3 mt-2" alt="Accessories">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mx-auto">
+                    <div class="card-minimal h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-box mb-4"><i class="fa-solid fa-bolt"></i></div>
+                            <h4 class="fw-bold mb-2 fs-5">Gadget & อุปกรณ์เสริม</h4>
+                            <p class="text-muted-custom small mb-4">สายชาร์จไว หัวชาร์จมาตรฐาน เคสกันกระแทก และฟิล์มกระจกนิรภัยแบรนด์ชั้นนำ</p>
+                        </div>
+                        <img src="Gadget .jpg" class="img-fluid rounded-3 mt-2" alt="Accessories">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= ส่วนคำถามที่พบบ่อย (FAQ) & รีวิว ================= -->
+    <section class="py-5" style="background-color: var(--bg-primary);">
+        <div class="container py-4">
+            <div class="row g-5">
+                <!-- ฝั่งรีวิวลูกค้า -->
+                <div class="col-lg-5">
+                    <span class="badge mb-3 px-3 py-2 fw-normal" style="background-color: var(--bg-secondary); color: var(--accent-color);">Reviews</span>
+                    <h2 class="fw-bold tracking-tight mb-4">เสียงจากลูกค้าของเรา</h2>
+                    
+                    <div class="p-4 rounded-4 mb-3" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <div class="text-warning mb-2" style="font-size: 0.85rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="small mb-2" style="color: var(--text-main);">"เอา iPhone ไปเปลี่ยนจอมา ช่างทำเร็วมากครับ นั่งรอไม่ถึงชั่วโมง อะไหล่สวยทัชลื่นเหมือนเดิม แนะนำเลยครับ"</p>
+                        <small class="text-muted-custom d-block">— คุณธนกฤต (ลูกค้าซ่อมแซม)</small>
+                    </div>
+
+                    <div class="p-4 rounded-4" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <div class="text-warning mb-2" style="font-size: 0.85rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="small mb-2" style="color: var(--text-main);">"ซื้อเครื่องมือสองสภาพนางฟ้าจากที่นี่ไป ทางร้านเช็กเครื่องให้ละเอียดมาก บริการสุภาพและโปร่งใสดีมากค่ะ"</p>
+                        <small class="text-muted-custom d-block">— คุณนลินี (ลูกค้าซื้อเครื่อง)</small>
+                    </div>
+                </div>
+
+                <!-- ฝั่ง FAQคำถามพบบ่อย -->
+                <div class="col-lg-7">
+                    <span class="badge mb-3 px-3 py-2 fw-normal" style="background-color: var(--bg-secondary); color: var(--accent-color);">FAQ</span>
+                    <h2 class="fw-bold tracking-tight mb-4">คำถามที่พบบ่อย</h2>
+                    
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        <div class="accordion-item mb-2 rounded-3" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-medium text-start" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="background-color: transparent; color: var(--text-main); box-shadow: none;">
+                                    งานเปลี่ยนแบตเตอรี่หรือหน้าจอใช้เวลานานไหม?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted-custom py-3" style="border-top: 1px solid var(--border-color);">
+                                    สำหรับงานเปลี่ยนแบตเตอรี่และหน้าจอทั่วไป ช่างจะใช้เวลาดำเนินการประมาณ 30 - 45 นาที คุณลูกค้าสามารถนั่งรอรับเครื่องกลับได้ทันทีครับ
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-2 rounded-3" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-medium text-start" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="background-color: transparent; color: var(--text-main); box-shadow: none;">
+                                    งานซ่อมมีการรับประกันหลังการซ่อมหรือไม่?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted-custom py-3" style="border-top: 1px solid var(--border-color);">
+                                    มีครับ งานซ่อมและเปลี่ยนอะไหล่ทุกชิ้นกับทางร้าน จะได้รับการประกันความเสียหายจากตัวอะไหล่เป็นเวลา 90 วัน (ยกเว้นกรณีตกกระแทก ตกน้ำ หรือแกะเครื่องจากที่อื่นมา)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="py-5">
+        <div class="container py-4">
+            <div class="row justify-content-between g-5">
+                <div class="col-lg-4">
+                    <h2 class="fw-bold tracking-tight mb-3">เริ่มต้นส่งคำขอ</h2>
+                    <p class="text-muted-custom mb-4">กรอกรายละเอียดความต้องการของคุณอย่างง่ายๆ เพื่อให้เจ้าหน้าที่และช่างประเมินอาการและติดต่อกลับไปโดยเร็วที่สุด</p>
+                    <div class="p-3 rounded-3" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+                        <small class="text-muted-custom d-block mb-1">เวลาทำการ</small>
+                        <span class="fw-semibold">ทุกวัน: 09:00 น. - 20:00 น.</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <form class="needs-validation" onsubmit="alert('ส่งข้อมูลจำลองสำเร็จเรียบร้อย!'); return false;">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label small fw-semibold">ชื่อ-นามสกุลของคุณ *</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="สมชาย ใจดี" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label small fw-semibold">เบอร์โทรศัพท์ติดต่อ *</label>
+                                <input type="tel" class="form-control" id="phone" pattern="[0-9]{9,10}" placeholder="081-xxx-xxx" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label small fw-semibold">อีเมล (ไม่บังคับ)</label>
+                                <input type="email" class="form-control" id="email" placeholder="Alixxxx@gmail.com">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="serviceType" class="form-label small fw-semibold">บริการที่คุณสนใจ *</label>
+                            <select class="form-select" id="serviceType" required>
+                                <option value="" disabled selected>กรุณาเลือกบริการ...</option>
+                                <option value="repair">งานส่งซ่อม (หน้าจอแตก/แบตเตอรี่/อื่นๆ)</option>
+                                <option value="buy">ซื้อโทรศัพท์มือถือใหม่/มือสอง</option>
+                                <option value="accessory">อุปกรณ์เสริมและอื่นๆ</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label small fw-semibold">รุ่นมือถือหรือรายละเอียดอาการเพิ่มเติม</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="เช่น iPhone 13 Pro Max หน้าจอแตกจอดับ..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom w-100 py-3">ส่งข้อมูลติดต่อ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--text-main);">A&T Shop</h5>
+                    <p class="text-muted-custom small">แพลตฟอร์มงานซ่อมและการเลือกซื้อมือถือที่เน้นความพึงพอใจของลูกค้าเป็นอันดับหนึ่ง สะอาด ตรงไปตรงมา</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--text-main);">ช่องทางติดต่อ</h5>
+                    <p class="text-muted-custom small mb-1"><i class="fa-solid fa-location-dot me-2"></i> 225/1 หมู่ที่ 5 ต.สุไหงปาดี อ.สุไหงปาดี จ.นราธิวาส 96140 </p>
+                    <p class="text-muted-custom small"><i class="fa-solid fa-phone me-2"></i> 099-360-5425</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <h5 class="fw-bold mb-3" style="color: var(--text-main);">Social</h5>
+                    <div class="d-flex justify-content-md-end gap-3 fs-5">
+                        <a href="https://www.facebook.com/share/19KBz5pYUo/" style="color: var(--text-main); opacity: 0.7;"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://line.me/ti/p/b61vFrgEcN" style="color: var(--text-main); opacity: 0.7;"><i class="fa-brands fa-line"></i></a>
+                        <a href="https://www.instagram.com/_.alxf._?igsh=M2VqOWFrYXVoYjk= _.Alxf._" style="color: var(--text-main); opacity: 0.7;"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--border-color);">
+            <div class="text-center text-muted-custom small">
+                <span>&copy; 2026 A&T Alif Mobilephone. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            
+            const dots = document.querySelectorAll('.theme-dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // ใช้ querySelector ค้นหาปุ่มที่กดตามฟังก์ชันส่งค่ามาแทน event.target ป้องกัน Error
+            const targetDot = document.querySelector(`[onclick="setTheme('${themeName}')"]`);
+            if(targetDot) targetDot.classList.add('active');
+        }
+    </script>
+</body>
+</html>
